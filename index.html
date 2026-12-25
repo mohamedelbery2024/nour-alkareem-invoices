@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>نور الكريم - نظام الفواتير والمخزون</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%231E3A5F'/><rect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%233866A0' stroke-width='10'/><rect x='134' y='96' width='244' height='296' rx='24' fill='%23FFFFFF'/><rect x='160' y='126' width='192' height='64' rx='12' fill='%232563EB'/><rect x='196' y='224' width='156' height='16' rx='8' fill='%2394A3B8'/><rect x='196' y='264' width='156' height='16' rx='8' fill='%2394A3B8'/><rect x='244' y='304' width='108' height='16' rx='8' fill='%2394A3B8'/><circle cx='168' cy='374' r='76' fill='%2316A34A' stroke='%23FFFFFF' stroke-width='14'/><path d='M134 374 L160 400 L206 348' fill='none' stroke='%23FFFFFF' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#1E3A5F">
     <style>
         :root {
             --primary: #1E3A5F;
@@ -1766,6 +1768,11 @@
 
         return { exportAllToXlsx };
     })();
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
 
 </script>
 </body>
